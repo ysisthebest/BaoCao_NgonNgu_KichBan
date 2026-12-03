@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sản phẩm - TechStore</title>
+    <link rel="stylesheet" href="../css/style.css?v=3.7">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../index.html">TechStore</a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
+        <nav class="nav">
+            <a href="../index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="cart.html">Giỏ hàng</a>
+            <a href="orders.html">Đơn hàng</a>
+            <a href="contact.html">Liên hệ</a>
+            <span id="auth-slot"></span>
+        </nav>
+    </header>
+    <main>
+        <div class="section-title" style="margin-top: 4px;">
+            <div>
+                <h1 style="margin: 0;">Danh sách sản phẩm công nghệ</h1>
+                <p class="muted" style="margin: 4px 0 0; font-size: 14px;">Hỗ trợ tìm kiếm thông minh không dấu, tìm bằng giọng nói và quét chữ từ ảnh (OCR).</p>
+            </div>
+            <div id="catalog-count" class="muted" style="font-size: 14px; font-weight: 600;"></div>
+        </div>
+
+        <div class="panel catalog-toolbar">
+            <div class="chips" id="category-chips" style="margin-bottom: 14px;"></div>
+
+            <form class="filters" id="search-form" style="margin-bottom: 0; align-items: center;">
+                <div class="search-autocomplete-wrap">
+                    <input id="keyword" placeholder="Tìm theo tên, mã, loại, mô tả (hỗ trợ không dấu)..." autocomplete="off">
+                    <button class="btn-ai-tool" id="voice-search-btn" type="button" title="Tìm kiếm bằng giọng nói (Tiếng Việt)">Nói</button>
+                    <label class="btn-ai-tool" title="Quét chữ từ hình ảnh sản phẩm/hóa đơn (AI OCR)" style="margin: 0;">
+                        Ảnh OCR
+                        <input id="ocr-image-input" type="file" accept="image/*" style="display: none;">
+                    </label>
+                    <div class="autocomplete-dropdown" id="search-autocomplete"></div>
+                </div>
+
+                <input id="min-price" type="number" min="0" placeholder="Giá từ (VNĐ)" style="width: 145px;">
+                <input id="max-price" type="number" min="0" placeholder="Giá đến (VNĐ)" style="width: 145px;">
+
+                <select id="sort-select" style="width: 170px;">
+                    <option value="">Sắp xếp: Mới nhất</option>
+                    <option value="relevance">Liên quan nhất</option>
+                    <option value="price_asc">Giá: Thấp đến cao</option>
+                    <option value="price_desc">Giá: Cao đến thấp</option>
+                    <option value="name_asc">Tên: A - Z</option>
+                </select>
+
+                <button class="btn" type="submit">Tìm kiếm</button>
+                <button class="btn btn-ghost" id="reset-filter-btn" type="button">Đặt lại</button>
+            </form>
+            <div id="ocr-status" class="muted" style="margin-top: 8px; font-size: 13px; display: none;"></div>
+        </div>
+
+        <div class="grid" id="product-list"></div>
+
+        <div class="pager" style="justify-content: center; margin-top: 24px;">
+            <button class="btn btn-ghost btn-small" id="prev-page" type="button">&larr; Trang trước</button>
+            <span id="page-label" style="font-weight: 600; font-size: 14px; padding: 0 8px;"></span>
+            <button class="btn btn-ghost btn-small" id="next-page" type="button">Trang sau &rarr;</button>
+        </div>
+    </main>
+    <script src="../js/config.js?v=3.7"></script>
+    <script src="../js/api.js?v=3.7"></script>
+    <script src="../js/ui.js?v=3.7"></script>
+    <script src="../js/layout.js?v=3.7"></script>
+    <script src="../js/catalog.js?v=3.7"></script>
+    <script src="../js/chatbot.js?v=3.7"></script>
+</body>
+</html>

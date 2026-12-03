@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="TechStore-UML-Generator" version="24.7.0">
+  <diagram id="d1" name="BIỂU ĐỒ TRÌNH TỰ — TƯ VẤN TRỢ LÝ AI CHATBOT">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Khách hàng" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1e3a8a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="115" width="110" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Chatbot Widget&#xa;(chatbot.js)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="285" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="AI Controller&#xa;&amp; Service" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="525" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="SmartSearch NLP&#xa;(smartSearch.js)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="765" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="PostgreSQL&#xa;(Products, Coupons)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="External LLM&#xa;(Optional)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="1. Nhập câu hỏi / Nói (VD: &apos;Chuột dưới 3tr&apos; hoặc &apos;Mã giảm giá&apos;)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="136" y="265" as="sourcePoint" />
+            <mxPoint x="364" y="265" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" value="2. POST /api/ai/chat {message}" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="376" y="331" as="sourcePoint" />
+            <mxPoint x="604" y="331" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="3. Lấy danh sách Products &amp; Public Coupons đang hoạt động" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="616" y="397" as="sourcePoint" />
+            <mxPoint x="1084" y="397" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="4. Trả về allProducts (36 sp) &amp; activeCoupons" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1084" y="463" as="sourcePoint" />
+            <mxPoint x="616" y="463" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="5. parseNaturalQuery(text) -&gt; {minPrice, maxPrice, intent}" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="616" y="529" as="sourcePoint" />
+            <mxPoint x="844" y="529" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" value="6. Trả về intent &amp; chấm điểm scoreProduct(stripPrices=true)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="844" y="595" as="sourcePoint" />
+            <mxPoint x="616" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" value="7. [Nếu có AI_API_KEY] Gửi prompt + top sản phẩm phù hợp" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="616" y="661" as="sourcePoint" />
+            <mxPoint x="1324" y="661" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="8. Trả về câu tư vấn tự nhiên (hoặc fallback buildSmartReply)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1324" y="727" as="sourcePoint" />
+            <mxPoint x="616" y="727" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="9. HTTP 200 {reply, products[]}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="604" y="793" as="sourcePoint" />
+            <mxPoint x="376" y="793" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" value="10. Hiển thị tin nhắn, thẻ sản phẩm có ảnh &amp; đọc TTS (nếu bật)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="364" y="859" as="sourcePoint" />
+            <mxPoint x="136" y="859" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

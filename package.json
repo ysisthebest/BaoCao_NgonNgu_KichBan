@@ -1,0 +1,13 @@
+{
+  "name": "db_project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website bán đồ dùng công nghệ",
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "install:backend": "npm install --prefix backend"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9"
+  }
+}

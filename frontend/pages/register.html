@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng ký - TechStore</title>
+    <link rel="stylesheet" href="../css/style.css?v=3.7">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../index.html">TechStore</a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
+        <nav class="nav">
+            <a href="../index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="cart.html">Giỏ hàng</a>
+            <a href="orders.html">Đơn hàng</a>
+            <a href="contact.html">Liên hệ</a>
+            <span id="auth-slot"></span>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-wrap" style="max-width: 500px;">
+            <div class="panel auth-card">
+                <h1 style="margin: 0 0 6px; font-size: 26px;">Đăng ký tài khoản</h1>
+                <p class="muted" style="margin: 0;">Tạo tài khoản khách hàng để trải nghiệm mua sắm thiết bị công nghệ.</p>
+
+                <form id="auth-form" data-mode="register" class="stack" style="gap: 14px; margin-top: 20px;">
+                    <div>
+                        <label class="field-label" for="full_name">Họ và tên *:</label>
+                        <input id="full_name" name="full_name" type="text" placeholder="Ví dụ: Nguyễn Văn A" required style="width: 100%;">
+                    </div>
+
+                    <div class="form-2">
+                        <div>
+                            <label class="field-label" for="email">Email *:</label>
+                            <input id="email" name="email" type="email" placeholder="email@gmail.com" required style="width: 100%;">
+                        </div>
+                        <div>
+                            <label class="field-label" for="phone">Số điện thoại:</label>
+                            <input id="phone" name="phone" type="tel" placeholder="0912345678" style="width: 100%;">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="password">Mật khẩu * (tối thiểu 6 ký tự):</label>
+                        <input id="password" name="password" type="password" minlength="6" placeholder="Nhập mật khẩu" required style="width: 100%;">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="address">Địa chỉ nhận hàng:</label>
+                        <input id="address" name="address" type="text" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành" style="width: 100%;">
+                    </div>
+
+                    <button class="btn" type="submit" style="width: 100%; margin-top: 4px; padding: 11px;">Tạo tài khoản</button>
+                </form>
+
+                <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; text-align: center;">
+                    Đã có tài khoản? <a href="login.html" style="color: var(--accent); font-weight: 700;">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/config.js?v=3.7"></script>
+    <script src="../js/api.js?v=3.7"></script>
+    <script src="../js/ui.js?v=3.7"></script>
+    <script src="../js/layout.js?v=3.7"></script>
+    <script src="../js/auth-page.js?v=3.7"></script>
+    <script src="../js/chatbot.js?v=3.7"></script>
+</body>
+</html>

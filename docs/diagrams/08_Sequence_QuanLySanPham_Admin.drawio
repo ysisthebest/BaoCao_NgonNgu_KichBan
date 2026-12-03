@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="TechStore-UML-Generator" version="24.7.0">
+  <diagram id="d1" name="BIỂU ĐỒ TRÌNH TỰ — QUẢN LÝ SẢN PHẨM &amp; IMPORT EXCEL (ADMIN)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Quản trị viên" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1e3a8a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="115" width="110" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Admin Products&#xa;(admin-products.js)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Auth + Multer&#xa;Middleware" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="635" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Product &amp; File&#xa;Service (xlsx)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="930" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="PostgreSQL&#xa;(Products)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1225" y="115" width="170" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="1. Chọn file .xlsx/.json/.xml hoặc điền Form thêm sản phẩm" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="136" y="265" as="sourcePoint" />
+            <mxPoint x="419" y="265" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="2. POST /api/product-files/import (Bearer Token + File)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="431" y="331" as="sourcePoint" />
+            <mxPoint x="714" y="331" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" value="3. Kiểm tra JWT, SERVER_BOOT_ID, role === &apos;admin&apos; &amp; loại file" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="397" as="sourcePoint" />
+            <mxPoint x="720" y="431" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" value="4. importFile(buffer, originalname)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="726" y="463" as="sourcePoint" />
+            <mxPoint x="1009" y="463" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="5. Parse file Excel/JSON/XML &amp; chuẩn hóa cột ProductID, Price..." style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1015" y="529" as="sourcePoint" />
+            <mxPoint x="1015" y="563" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="6. Upsert / Bulk insert danh sách sản phẩm trong Transaction" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1021" y="595" as="sourcePoint" />
+            <mxPoint x="1304" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" value="7. Xác nhận số dòng thêm mới / cập nhật thành công" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1304" y="661" as="sourcePoint" />
+            <mxPoint x="1021" y="661" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" value="8. HTTP 200 {importedCount, updatedCount}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1009" y="727" as="sourcePoint" />
+            <mxPoint x="431" y="727" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="9. Gọi lại GET /api/products để làm mới bảng quản trị" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#1e3a8a;fontColor=#0f172a;fontStyle=1;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="431" y="793" as="sourcePoint" />
+            <mxPoint x="1304" y="793" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" value="10. Hiển thị Toast thông báo thành công &amp; cập nhật bảng dữ liệu" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;strokeColor=#0f766e;fontColor=#0f766e;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="419" y="859" as="sourcePoint" />
+            <mxPoint x="136" y="859" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

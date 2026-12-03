@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Quản lý sản phẩm - TechStore Admin</title>
+    <link rel="stylesheet" href="../css/style.css?v=3.7">
+</head>
+<body>
+    <header class="site-header admin-header">
+        <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
+        <a class="logo" href="index.html">TechStore Admin</a>
+        <span id="auth-slot"></span>
+    </header>
+
+    <div class="admin-shell">
+        <aside class="admin-sidebar" aria-label="Menu quản trị">
+            <div class="sidebar-section-label">Bảng điều khiển</div>
+            <nav class="sidebar-nav">
+                <a class="sidebar-link" href="index.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span>Tổng quan</span>
+                </a>
+                <a class="sidebar-link" href="products.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <span>Quản lý sản phẩm</span>
+                </a>
+                <a class="sidebar-link" href="categories.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Quản lý danh mục</span>
+                </a>
+                <a class="sidebar-link" href="orders.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Quản lý đơn hàng</span>
+                </a>
+                <a class="sidebar-link" href="coupons.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    <span>Quản lý khuyến mãi</span>
+                </a>
+                <a class="sidebar-link" href="users.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Quản lý khách hàng</span>
+                </a>
+                <a class="sidebar-link" href="contacts.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Liên hệ &amp; Phản hồi</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="sidebar-link sidebar-store-link" href="../index.html">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Về giao diện cửa hàng</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+        <!-- Tiêu đề trang -->
+        <div class="admin-page-header">
+            <div>
+                <h1 class="admin-title">Quản lý sản phẩm công nghệ</h1>
+                <p class="admin-subtitle muted">Hệ thống quản lý kho hàng và danh mục sản phẩm TechStore</p>
+            </div>
+        </div>
+
+        <!-- Hướng dẫn phím tắt (Chức năng 11) -->
+        <div class="panel keys-panel" style="border-left: 4px solid var(--accent); margin-bottom: 16px; padding: 10px 16px; border-radius: 10px;">
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13.5px;">
+                <strong style="color: var(--ink);">Phím tắt nhanh:</strong>
+                <span><kbd>Alt</kbd>+<kbd>N</kbd> Thêm mới</span>
+                <span><kbd>Alt</kbd>+<kbd>S</kbd> Lưu form</span>
+                <span><kbd>Alt</kbd>+<kbd>F</kbd> Tìm kiếm</span>
+                <span><kbd>Alt</kbd>+<kbd>E</kbd> Sửa chọn</span>
+                <span><kbd>Alt</kbd>+<kbd>D</kbd> Xóa chọn</span>
+                <span><kbd>Alt</kbd>+<kbd>I</kbd> Import</span>
+                <span><kbd>Alt</kbd>+<kbd>X</kbd> Xuất Excel</span>
+                <span><kbd>Esc</kbd> Đóng hộp thoại</span>
+            </div>
+        </div>
+
+        <!-- Khu vực tìm kiếm & lọc đa năng (Chức năng 6) -->
+        <div class="panel filter-panel" style="margin-bottom: 16px; padding: 14px 18px;">
+            <form class="filters search-grid" id="search-form" style="margin-bottom: 0;">
+                <div class="search-input-wrap">
+                    <input id="keyword" placeholder="Tìm theo mã, tên, loại hoặc mô tả... (Alt+F)" style="width: 100%;">
+                </div>
+                <div class="price-input-wrap">
+                    <input id="min-price" type="number" min="0" placeholder="Giá từ (VNĐ)" style="width: 100%;">
+                </div>
+                <div class="price-input-wrap">
+                    <input id="max-price" type="number" min="0" placeholder="Giá đến (VNĐ)" style="width: 100%;">
+                </div>
+                <div class="search-actions-wrap">
+                    <button class="btn" type="submit" style="white-space: nowrap;">Tìm kiếm</button>
+                    <button class="btn btn-ghost" type="button" onclick="document.getElementById('search-form').reset(); document.getElementById('search-form').dispatchEvent(new Event('submit'));" style="white-space: nowrap;">Đặt lại</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Khu vực Ẩn hiện cột (Chức năng 10: Dropdown) & Import / Export (Chức năng 9) -->
+        <div class="panel tools-panel" style="margin-bottom: 16px; padding: 12px 18px;">
+            <div class="tools-inner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <!-- Nút dropdown điều chỉnh ẩn/hiện cột -->
+                <div class="col-dropdown-wrapper" id="col-dropdown-wrapper">
+                    <button class="col-dropdown-trigger" id="col-dropdown-btn" type="button" aria-expanded="false" title="Nhấn để tùy chỉnh ẩn/hiện các cột trong bảng">
+                        <span>Hiển thị cột</span>
+                        <span class="col-dropdown-count" id="col-dropdown-count">(10/10)</span>
+                        <span class="col-dropdown-arrow">▾</span>
+                    </button>
+                    <div class="col-dropdown-menu" id="col-dropdown-menu">
+                        <div class="col-dropdown-header">
+                            <span style="font-weight: 700; font-size: 13px; color: var(--ink);">Tùy chọn cột</span>
+                            <div style="display: flex; gap: 6px;">
+                                <button class="btn btn-ghost btn-xs" id="btn-col-select-all" type="button" title="Hiển thị tất cả 10 cột">Hiện hết</button>
+                                <button class="btn btn-ghost btn-xs" id="btn-col-reset" type="button" title="Khôi phục mặc định">Mặc định</button>
+                            </div>
+                        </div>
+                        <div class="col-dropdown-body" id="column-toggles">
+                            <!-- 10 cột dạng checkbox items sẽ được render tại đây -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Import / Export dữ liệu -->
+                <div class="import-export-wrap" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-right: 4px;">Dữ liệu:</span>
+                    <label class="btn btn-ghost btn-small" style="cursor: pointer; margin: 0; font-weight: 600; white-space: nowrap;">
+                        Import file (Excel, JSON, XML)
+                        <input type="file" id="import-file" accept=".xlsx,.xls,.json,.xml" style="display: none;">
+                    </label>
+                    <button class="btn btn-ghost btn-small" id="export-excel" type="button" style="white-space: nowrap;">Xuất Excel</button>
+                    <button class="btn btn-ghost btn-small" id="export-json" type="button" style="white-space: nowrap;">Xuất JSON</button>
+                    <button class="btn btn-ghost btn-small" id="export-xml" type="button" style="white-space: nowrap;">Xuất XML</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- THANH CÔNG CỤ THAO TÁC TRÊN ĐẦU BẢNG: THÊM, XÓA (+ SAO CHÉP) -->
+        <div class="admin-top-actions-bar">
+            <div class="top-actions-buttons">
+                <span class="top-actions-label">
+                    <strong>Thao tác:</strong>
+                </span>
+                <button class="btn-top-op btn-top-add" id="add-btn" type="button" onclick="openCreate()" title="Thêm sản phẩm mới vào hệ thống (Alt+N)">
+                    + Thêm sản phẩm (Alt+N)
+                </button>
+                <button class="btn-top-op btn-top-delete" id="delete-selected" type="button" onclick="handleTopDelete()" title="Xóa các sản phẩm được chọn (Alt+D)">
+                    Xóa sản phẩm (Alt+D)
+                </button>
+                <button class="btn-top-op btn-top-copy" id="copy-selected" type="button" onclick="handleTopCopy()" title="Sao chép các sản phẩm được chọn">
+                    Sao chép đã chọn
+                </button>
+            </div>
+            <div class="top-actions-status">
+                <span id="selected-count-badge" class="selected-counter">Chưa chọn sản phẩm nào</span>
+            </div>
+        </div>
+
+        <!-- Khối hiển thị Bảng Sản Phẩm Hiện Đại (Chức năng 1, 4, 5, 7, 8) -->
+        <div class="table-card">
+            <div class="table-scroll-hint">Mẹo: Bạn có thể click chọn dòng để thao tác hoặc click đúp để xem chi tiết. Cuộn ngang nếu màn hình nhỏ.</div>
+            <div class="table-wrap" id="product-table">
+                <div class="empty">Đang tải danh sách sản phẩm...</div>
+            </div>
+        </div>
+
+        <!-- Thanh phân trang (Chức năng 1) -->
+        <div class="pager admin-pager">
+            <div class="pager-left">
+                <label for="page-size" class="muted" style="font-size: 13.5px; white-space: nowrap;">Bản ghi mỗi trang:</label>
+                <select id="page-size" style="padding: 6px 12px; font-size: 13.5px; border-radius: 6px; border: 1px solid var(--line);">
+                    <option value="10" selected>10 sản phẩm</option>
+                    <option value="15">15 sản phẩm</option>
+                    <option value="20">20 sản phẩm</option>
+                    <option value="50">50 sản phẩm</option>
+                </select>
+            </div>
+
+            <div class="pager-right">
+                <button class="btn btn-ghost btn-small" id="prev-page" type="button">&larr; Trang trước</button>
+                <span id="page-label" style="font-weight: 600; font-size: 14px; white-space: nowrap;">Trang 1/1</span>
+                <button class="btn btn-ghost btn-small" id="next-page" type="button">Trang sau &rarr;</button>
+            </div>
+        </div>
+
+        <!-- Dialog: Form Thêm / Cập nhật sản phẩm (Chức năng 2, 3) -->
+        <dialog class="dialog modal-responsive" id="product-dialog">
+            <form id="product-form" class="modal-form">
+                <div class="modal-header">
+                    <h2 id="form-title" style="margin: 0; font-size: 19px;">Thêm sản phẩm mới</h2>
+                    <button class="btn btn-ghost btn-small" type="button" onclick="this.closest('dialog').close()">Đóng</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-2 modal-grid">
+                        <div>
+                            <label for="f-ProductID" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">1. Mã sản phẩm (ProductID) *:</label>
+                            <input id="f-ProductID" name="ProductID" placeholder="Ví dụ: SP019" required style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label for="f-ProductName" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">2. Tên sản phẩm (ProductName) *:</label>
+                            <input id="f-ProductName" name="ProductName" placeholder="Ví dụ: Chuột Logitech MX Master 3S" required style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label for="f-ProductType" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">3. Loại sản phẩm (ProductType):</label>
+                            <input id="f-ProductType" name="ProductType" list="type-list" placeholder="Chọn hoặc nhập loại sản phẩm" style="width: 100%;">
+                            <datalist id="type-list"></datalist>
+                        </div>
+
+                        <div>
+                            <label for="category_id" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">Danh mục liên kết:</label>
+                            <select id="category_id" name="category_id" style="width: 100%;">
+                                <option value="">Không gán danh mục</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="f-Quantity" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">4. Số lượng tồn kho (Quantity) *:</label>
+                            <input id="f-Quantity" name="Quantity" type="number" min="0" value="10" required style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label for="f-Unit" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">5. Đơn vị tính (Unit):</label>
+                            <input id="f-Unit" name="Unit" placeholder="Chiếc, Cái, Máy, Bộ..." value="Chiếc" style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label for="f-Price" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">6. Giá sản phẩm (Price VNĐ) *:</label>
+                            <input id="f-Price" name="Price" type="number" min="0" step="1000" placeholder="100000" required style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label for="f-PathImage" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">7. Đường dẫn hình ảnh (PathImage):</label>
+                            <input id="f-PathImage" name="PathImage" placeholder="https://..." style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label for="f-CreateDate" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">8. Ngày tạo (CreateDate):</label>
+                            <input id="f-CreateDate" name="CreateDate" type="datetime-local" style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label for="f-UpdateDate" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">9. Ngày cập nhật (UpdateDate):</label>
+                            <input id="f-UpdateDate" name="UpdateDate" readonly placeholder="Hệ thống tự cập nhật" style="width: 100%; opacity: 0.75;">
+                        </div>
+
+                        <div class="full">
+                            <label for="f-Description" style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13.5px;">10. Mô tả sản phẩm (Description):</label>
+                            <textarea id="f-Description" name="Description" placeholder="Mô tả thông số kỹ thuật, cấu hình, tính năng nổi bật..." style="width: 100%; min-height: 80px;"></textarea>
+                        </div>
+
+                        <div id="form-error" class="error full"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" type="button" onclick="this.closest('dialog').close()">Hủy bỏ (Esc)</button>
+                    <button class="btn" type="submit">Lưu sản phẩm (Alt+S)</button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- Dialog: Xem chi tiết sản phẩm (Chức năng 4) -->
+        <dialog class="dialog modal-responsive" id="detail-dialog" style="max-width: 640px;">
+            <div class="modal-header">
+                <h2 style="margin: 0; font-size: 19px;">Thông tin chi tiết sản phẩm</h2>
+                <button class="btn btn-ghost btn-small" type="button" onclick="this.closest('dialog').close()">Đóng</button>
+            </div>
+            <div id="detail-body" class="modal-body" style="padding: 18px 20px;"></div>
+        </dialog>
+
+        <!-- Dialog: Xác nhận xóa (Chức năng 5) -->
+        <dialog class="dialog modal-responsive" id="confirm-dialog" style="max-width: 460px;">
+            <div style="padding: 22px;">
+                <h3 style="margin-top: 0; color: var(--danger); font-size: 18px;">Xác nhận xóa sản phẩm</h3>
+                <p id="confirm-text" style="font-size: 15px; color: var(--ink); line-height: 1.5;"></p>
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; flex-wrap: wrap;">
+                    <button class="btn btn-ghost" type="button" onclick="this.closest('dialog').close()">Hủy (Esc)</button>
+                    <button class="btn btn-danger" type="button" id="confirm-ok">Đồng ý xóa</button>
+                </div>
+            </div>
+        </dialog>
+
+        </main>
+    </div>
+
+    <script src="../js/config.js?v=3.7"></script>
+    <script src="../js/api.js?v=3.7"></script>
+    <script src="../js/ui.js?v=3.7"></script>
+    <script src="../js/layout.js?v=3.7"></script>
+    <script src="../js/admin-products.js?v=3.7"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+1. TÀI KHOẢN QUẢN TRỊ VIÊN (ADMIN)
+- Email đăng nhập   : admin@techstore.local
+- Mật khẩu          : admin123
+
+[Tài khoản 1]
+- Vai trò (Role)    : customer
+- Họ và tên         : Nguyễn Văn An
+- Email đăng nhập   : khachhang1@gmail.com
+- Mật khẩu          : 123456
+
+[Tài khoản 2]
+- Vai trò (Role)    : customer
+- Họ và tên         : Trần Thị Bình
+- Email đăng nhập   : khachhang2@gmail.com
+- Mật khẩu          : 123456
+
+[Tài khoản 3]
+- Vai trò (Role)    : customer
+- Họ và tên         : Lê Văn Quang
+- Email đăng nhập   : lequang@gmail.com
+- Mật khẩu          : 123456
+

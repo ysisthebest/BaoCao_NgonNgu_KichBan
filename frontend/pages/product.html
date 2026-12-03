@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết sản phẩm - TechStore</title>
+    <link rel="stylesheet" href="../css/style.css?v=3.7">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../index.html">TechStore</a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
+        <nav class="nav">
+            <a href="../index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="cart.html">Giỏ hàng</a>
+            <a href="orders.html">Đơn hàng</a>
+            <a href="contact.html">Liên hệ</a>
+            <span id="auth-slot"></span>
+        </nav>
+    </header>
+    <main>
+        <div id="product-detail">
+            <div class="panel empty">Đang tải thông tin sản phẩm...</div>
+        </div>
+
+        <section id="product-reviews-wrap" style="margin-top: 32px; display: none;">
+            <div class="section-title">
+                <div>
+                    <h2>Đánh giá &amp; Nhận xét từ khách hàng</h2>
+                    <p class="muted" style="margin: 2px 0 0; font-size: 14px;">Chia sẻ trải nghiệm thực tế sau khi sử dụng sản phẩm</p>
+                </div>
+            </div>
+            <div class="reviews-layout">
+                <div class="panel stack" style="gap: 14px;">
+                    <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);">
+                        <div class="rating-big" id="avg-rating-num">5.0</div>
+                        <div>
+                            <div class="stars-text" id="avg-rating-stars">★★★★★</div>
+                            <div class="muted" style="font-size: 13px;" id="avg-rating-count">0 đánh giá</div>
+                        </div>
+                    </div>
+
+                    <form id="review-form" class="stack" style="gap: 12px;">
+                        <strong style="font-size: 15px;">Gửi đánh giá của bạn</strong>
+                        <div class="star-picker" id="star-picker">
+                            <button type="button" class="star-pick-btn" data-star="1">1 ★</button>
+                            <button type="button" class="star-pick-btn" data-star="2">2 ★</button>
+                            <button type="button" class="star-pick-btn" data-star="3">3 ★</button>
+                            <button type="button" class="star-pick-btn" data-star="4">4 ★</button>
+                            <button type="button" class="star-pick-btn active" data-star="5">5 ★</button>
+                        </div>
+                        <input type="hidden" id="review-rating" value="5">
+                        <textarea id="review-comment" placeholder="Cảm nhận của bạn về chất lượng, độ bền, đóng gói..." required style="min-height: 84px;"></textarea>
+                        <button class="btn" type="submit">Gửi nhận xét</button>
+                    </form>
+                </div>
+
+                <div class="panel stack" id="reviews-list" style="gap: 12px;">
+                    <div class="empty">Chưa có đánh giá nào.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-recommendations-wrap" style="margin-top: 34px; display: none;">
+            <div class="section-title">
+                <div>
+                    <h2>Gợi ý sản phẩm tương tự bằng AI</h2>
+                    <p class="muted" style="margin: 2px 0 0; font-size: 14px;">Các thiết bị có tính năng, danh mục và phân khúc giá phù hợp với bạn</p>
+                </div>
+                <a class="btn btn-ghost btn-small" href="products.html">Xem thêm &rarr;</a>
+            </div>
+            <div class="grid" id="ai-recommendations"></div>
+        </section>
+    </main>
+    <script src="../js/config.js?v=3.7"></script>
+    <script src="../js/api.js?v=3.7"></script>
+    <script src="../js/ui.js?v=3.7"></script>
+    <script src="../js/layout.js?v=3.7"></script>
+    <script src="../js/product-detail.js?v=3.7"></script>
+    <script src="../js/chatbot.js?v=3.7"></script>
+</body>
+</html>

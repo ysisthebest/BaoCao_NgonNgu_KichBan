@@ -1,0 +1,110 @@
+Folder PATH listing for TechStore Project
+==========================================
+DB_project/
+|   .env
+|   .env.example
+|   .gitignore
+|   docker-compose.yml
+|   folder-structure.txt
+|   package-lock.json
+|   package.json
+|   
++---backend/
+|   |   .dockerignore
+|   |   app.js
+|   |   Dockerfile
+|   |   package.json
+|   |   
+|   +---config/
+|   |       db.config.js
+|   |       
+|   +---controllers/
+|   |       ai.controller.js
+|   |       auth.controller.js
+|   |       cart.controller.js
+|   |       category.controller.js
+|   |       order.controller.js
+|   |       product.controller.js
+|   |       product.file.controller.js
+|   |       
+|   +---middleware/
+|   |       auth.middleware.js
+|   |       error.middleware.js
+|   |       
+|   +---models/
+|   |       cart.model.js
+|   |       cartItem.model.js
+|   |       category.model.js
+|   |       index.js
+|   |       order.model.js
+|   |       orderItem.model.js
+|   |       product.model.js
+|   |       user.model.js
+|   |       
+|   +---routes/
+|   |       ai.router.js
+|   |       auth.router.js
+|   |       cart.router.js
+|   |       category.router.js
+|   |       order.router.js
+|   |       product.file.router.js
+|   |       product.router.js
+|   |       
+|   +---services/
+|   |       ai.service.js
+|   |       auth.service.js
+|   |       cart.service.js
+|   |       category.service.js
+|   |       order.service.js
+|   |       product.file.service.js
+|   |       product.service.js
+|   |       seed.service.js
+|   |       
+|   \---utils/
+|           AppError.js
+|           asyncHandler.js
+|           productFields.js
+|           
++---database/
+|       init.sql
+|       
++---frontend/
+|   |   index.html
+|   |   
+|   +---admin/
+|   |       categories.html
+|   |       index.html
+|   |       orders.html
+|   |       products.html
+|   |       
+|   +---assets/
+|   |       
+|   +---css/
+|   |       style.css
+|   |       
+|   +---js/
+|   |       admin-categories.js
+|   |       admin-home.js
+|   |       admin-orders.js
+|   |       admin-products.js
+|   |       api.js
+|   |       auth-page.js
+|   |       cart-page.js
+|   |       catalog.js
+|   |       chatbot.js
+|   |       checkout-page.js
+|   |       config.js
+|   |       home.js
+|   |       layout.js
+|   |       orders-page.js
+|   |       product-detail.js
+|   |       ui.js
+|   |       
+|   \---pages/
+|           cart.html
+|           checkout.html
+|           login.html
+|           orders.html
+|           product.html
+|           products.html
+|           register.html

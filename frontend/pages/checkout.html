@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thanh toán - TechStore</title>
+    <link rel="stylesheet" href="../css/style.css?v=3.7">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../index.html">TechStore</a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
+        <nav class="nav">
+            <a href="../index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="cart.html">Giỏ hàng</a>
+            <a href="orders.html">Đơn hàng</a>
+            <a href="contact.html">Liên hệ</a>
+            <span id="auth-slot"></span>
+        </nav>
+    </header>
+
+    <main>
+        <div class="section-title" style="margin-top: 4px;">
+            <div>
+                <h1 style="margin: 0;">Thanh toán &amp; Xác nhận đơn hàng</h1>
+                <p class="muted" style="margin: 4px 0 0; font-size: 14px;">Vui lòng điền chính xác thông tin người nhận để hệ thống lập hóa đơn.</p>
+            </div>
+            <a class="btn btn-ghost" href="cart.html">&larr; Quay lại giỏ hàng</a>
+        </div>
+
+        <div class="checkout-layout">
+            <div class="panel" style="padding: 24px;">
+                <h2 style="margin: 0 0 16px; font-size: 19px;">Thông tin giao nhận hàng</h2>
+
+                <form id="checkout-form" class="stack" style="gap: 14px;">
+                    <div class="form-2">
+                        <div>
+                            <label class="field-label" for="customer_name">Họ tên người nhận *:</label>
+                            <input id="customer_name" name="customer_name" type="text" placeholder="Nguyễn Văn A" required style="width: 100%;">
+                        </div>
+
+                        <div>
+                            <label class="field-label" for="phone">Số điện thoại nhận hàng *:</label>
+                            <input id="phone" name="phone" type="tel" placeholder="0912345678" required style="width: 100%;">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="address">Địa chỉ giao hàng chi tiết *:</label>
+                        <input id="address" name="address" type="text" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" required style="width: 100%;">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="payment_method">Phương thức thanh toán:</label>
+                        <select id="payment_method" name="payment_method" style="width: 100%;">
+                            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                            <option value="BANK">Chuyển khoản ngân hàng / QR Pay</option>
+                            <option value="CARD">Thẻ ATM nội địa / Visa / Mastercard</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="note">Ghi chú đơn hàng:</label>
+                        <textarea id="note" name="note" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi đến..."></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap;">
+                        <a class="btn btn-ghost" href="cart.html" style="flex: 1;">Quay lại giỏ hàng</a>
+                        <button class="btn" id="checkout-submit" type="submit" style="flex: 2;">Xác nhận đặt hàng</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel summary-card">
+                <h2 style="margin: 0 0 14px; font-size: 19px;">Chi tiết hóa đơn dự kiến</h2>
+                <div id="checkout-items" class="stack" style="gap: 10px; margin-bottom: 14px;">
+                    <div class="muted">Đang tải sản phẩm trong giỏ...</div>
+                </div>
+
+                <div class="coupon-box">
+                    <label class="field-label" for="coupon_input" style="margin-bottom: 6px;">Mã giảm giá / Khuyến mãi:</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input id="coupon_input" type="text" placeholder="Nhập mã (VD: TECH50K, SINHVIEN10)" style="flex: 1; text-transform: uppercase;">
+                        <button class="btn btn-small btn-soft" type="button" id="apply-coupon-btn">Áp dụng</button>
+                    </div>
+                    <div id="available-coupons" class="chips" style="margin-top: 8px;"></div>
+                    <div id="coupon-feedback" style="margin-top: 6px; font-size: 12.5px; font-weight: 600;"></div>
+                </div>
+
+                <div class="summary-row">
+                    <span class="muted">Tạm tính</span>
+                    <strong id="checkout-subtotal">0 đ</strong>
+                </div>
+                <div class="summary-row" id="discount-row" style="display: none; color: #0b644c;">
+                    <span>Giảm giá khuyến mãi</span>
+                    <strong id="checkout-discount">-0 đ</strong>
+                </div>
+                <div class="summary-row">
+                    <span class="muted">Phí vận chuyển</span>
+                    <span class="stock-badge stock-in">Miễn phí</span>
+                </div>
+                <div class="summary-row" style="padding-top: 12px;">
+                    <strong>Tổng thanh toán</strong>
+                    <strong id="checkout-total" class="price" style="font-size: 22px;">0 đ</strong>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/config.js?v=3.7"></script>
+    <script src="../js/api.js?v=3.7"></script>
+    <script src="../js/ui.js?v=3.7"></script>
+    <script src="../js/layout.js?v=3.7"></script>
+    <script src="../js/checkout-page.js?v=3.7"></script>
+    <script src="../js/chatbot.js?v=3.7"></script>
+</body>
+</html>

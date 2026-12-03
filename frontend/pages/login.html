@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập - TechStore</title>
+    <link rel="stylesheet" href="../css/style.css?v=3.7">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="../index.html">TechStore</a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
+        <nav class="nav">
+            <a href="../index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="cart.html">Giỏ hàng</a>
+            <a href="orders.html">Đơn hàng</a>
+            <a href="contact.html">Liên hệ</a>
+            <span id="auth-slot"></span>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-wrap">
+            <div class="panel auth-card">
+                <h1 style="margin: 0 0 6px; font-size: 26px;">Đăng nhập tài khoản</h1>
+                <p class="muted" style="margin: 0;">Đăng nhập để đặt hàng, xem hóa đơn hoặc vào trang quản trị.</p>
+
+                <form id="auth-form" data-mode="login" class="stack" style="gap: 14px; margin-top: 20px;">
+                    <div>
+                        <label class="field-label" for="email">Email:</label>
+                        <input id="email" name="email" type="email" placeholder="ví dụ: khachhang1@gmail.com" required style="width: 100%;">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="password">Mật khẩu:</label>
+                        <input id="password" name="password" type="password" placeholder="Nhập mật khẩu" required style="width: 100%;">
+                    </div>
+
+                    <button class="btn" type="submit" style="width: 100%; margin-top: 4px; padding: 11px;">Đăng nhập</button>
+                </form>
+
+                <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; text-align: center;">
+                    Chưa có tài khoản? <a href="register.html" style="color: var(--accent); font-weight: 700;">Đăng ký ngay</a>
+                </div>
+
+                <div class="demo-box">
+                    <strong>Tài khoản dùng thử nhanh:</strong><br>
+                    • Quản trị (Admin): <code>admin@techstore.local</code> / <code>admin123</code><br>
+                    • Khách hàng: <code>khachhang1@gmail.com</code> / <code>123456</code>
+                    <div class="demo-actions">
+                        <button class="btn btn-small btn-ghost" type="button" id="fill-admin-btn">Điền &amp; Đăng nhập Admin</button>
+                        <button class="btn btn-small btn-soft" type="button" id="fill-customer-btn">Điền &amp; Đăng nhập Khách</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/config.js?v=3.7"></script>
+    <script src="../js/api.js?v=3.7"></script>
+    <script src="../js/ui.js?v=3.7"></script>
+    <script src="../js/layout.js?v=3.7"></script>
+    <script src="../js/auth-page.js?v=3.7"></script>
+    <script src="../js/chatbot.js?v=3.7"></script>
+</body>
+</html>

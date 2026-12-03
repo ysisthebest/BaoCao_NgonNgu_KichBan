@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechStore - Đồ dùng công nghệ tích hợp AI</title>
+    <link rel="stylesheet" href="css/style.css?v=4.0">
+</head>
+<body class="has-side-ads">
+    <header class="site-header">
+        <a class="logo" href="index.html">TechStore</a>
+        <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
+        <nav class="nav">
+            <a href="index.html">Trang chủ</a>
+            <a href="pages/products.html">Sản phẩm</a>
+            <a href="pages/cart.html">Giỏ hàng</a>
+            <a href="pages/orders.html">Đơn hàng</a>
+            <a href="pages/contact.html">Liên hệ</a>
+            <span id="auth-slot"></span>
+        </nav>
+    </header>
+
+    <!-- Banner quảng cáo nổi 2 bên lề (kiểu TGDĐ, tự ẩn trên màn hình nhỏ) -->
+    <aside class="side-ad-banner side-ad-left" id="side-ad-left" aria-label="Quảng cáo iPhone 15 Pro">
+        <button class="side-ad-close" type="button" data-close-ad="side-ad-left" aria-label="Đóng quảng cáo">&times;</button>
+        <a class="side-ad-link" href="pages/product.html?id=SP010">
+            <span class="side-ad-tag">FLAGSHIP 2026</span>
+            <strong class="side-ad-title">iPhone 15 Pro</strong>
+            <span class="side-ad-sub">Titan Tự Nhiên · A17 Pro</span>
+            <div class="side-ad-img-wrap">
+                <img src="/assets/products/SP010.jpg" alt="iPhone 15 Pro Titan">
+            </div>
+            <span class="side-ad-note">NHẬN NGAY</span>
+            <span class="side-ad-pill">ƯU ĐÃI CỰC KHỦNG</span>
+            <span class="side-ad-cta">MUA NGAY</span>
+        </a>
+    </aside>
+
+    <aside class="side-ad-banner side-ad-right" id="side-ad-right" aria-label="Quảng cáo Galaxy S24 Ultra">
+        <button class="side-ad-close" type="button" data-close-ad="side-ad-right" aria-label="Đóng quảng cáo">&times;</button>
+        <a class="side-ad-link" href="pages/product.html?id=SP011">
+            <span class="side-ad-tag side-ad-tag-ai">GALAXY AI ✨</span>
+            <strong class="side-ad-title">Galaxy S24 Ultra</strong>
+            <span class="side-ad-sub">Bút S-Pen · Camera 200MP</span>
+            <div class="side-ad-img-wrap">
+                <img src="/assets/products/SP011.jpg" alt="Samsung Galaxy S24 Ultra">
+            </div>
+            <span class="side-ad-note">TRẢ GÓP 0%</span>
+            <span class="side-ad-pill">GIẢM ĐẾN 500K</span>
+            <span class="side-ad-cta">MUA NGAY</span>
+        </a>
+    </aside>
+
+    <!-- Sticker ưu đãi nổi góc trái dưới -->
+    <div class="floating-promo-sticker" id="floating-promo-sticker">
+        <button class="floating-promo-close" type="button" data-close-ad="floating-promo-sticker" aria-label="Đóng ưu đãi">&times;</button>
+        <button class="floating-promo-body" type="button" id="claim-floating-promo">
+            <span class="floating-promo-top">KHÁCH HÀNG MỚI</span>
+            <span class="floating-promo-mid">GIẢM THÊM</span>
+            <strong class="floating-promo-val">200K</strong>
+            <span class="floating-promo-code">Mã: SETUP200K</span>
+        </button>
+    </div>
+
+    <main class="home-main">
+        <section class="store-promo-banner" aria-label="Banner khuyến mãi TechStore">
+            <img class="store-promo-bg" src="assets/banner-hero.jpg" alt="TechStore - Hệ sinh thái thiết bị công nghệ cao cấp">
+            <div class="store-promo-overlay"></div>
+            <div class="store-promo-content">
+                <div class="store-promo-pill">
+                    <span class="store-promo-dot"></span>
+                    SIÊU SALE CÔNG NGHỆ · GIẢM ĐẾN 500.000₫
+                </div>
+                <h2 class="store-promo-title">Nâng cấp góc làm việc <span>chuẩn Pro 2026</span></h2>
+                <p class="store-promo-desc">Laptop, tai nghe chống ồn, bàn phím cơ, màn hình 4K &amp; phụ kiện chính hãng. Nhập mã <strong>TECH50K</strong> hoặc <strong>SETUP200K</strong> giảm ngay khi thanh toán.</p>
+                <div class="store-promo-actions">
+                    <a class="btn" href="pages/products.html">Mua sắm ngay &rarr;</a>
+                    <a class="btn btn-ghost" href="#voucher-section">Săn mã giảm giá</a>
+                </div>
+                <div class="store-promo-meta">
+                    <span>✓ Bảo hành 12–24 tháng</span>
+                    <span>✓ Giao nhanh toàn quốc</span>
+                    <span>✓ Hỗ trợ trả góp 0%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-search-bar" aria-label="Tìm kiếm sản phẩm">
+            <form class="hero-search" id="hero-search-form">
+                <input id="hero-keyword" placeholder="Tìm nhanh: tai nghe, bàn phím, chuột, macbook..." autocomplete="off">
+                <button class="btn" type="submit">Tìm sản phẩm</button>
+            </form>
+        </section>
+
+        <section id="voucher-section" style="display: none; margin-top: 22px;">
+            <div class="section-title" style="margin: 0 0 12px;">
+                <div>
+                    <h2>Mã giảm giá ưu đãi hôm nay</h2>
+                    <p class="muted" style="margin: 2px 0 0; font-size: 14px;">Sao chép mã và áp dụng ngay ở bước Thanh toán</p>
+                </div>
+            </div>
+            <div class="voucher-grid" id="home-vouchers"></div>
+        </section>
+
+        <section class="home-categories-bar" aria-label="Danh mục nổi bật">
+            <div class="home-categories-head">
+                <h2>Danh mục nổi bật</h2>
+            </div>
+            <div class="chips home-categories-row" id="categories"></div>
+        </section>
+
+        <div class="section-title">
+            <div>
+                <h2>Sản phẩm nổi bật</h2>
+                <p class="muted" style="margin: 2px 0 0; font-size: 14px;">Các thiết bị công nghệ được ưa chuộng nhất tại TechStore</p>
+            </div>
+            <a class="btn btn-ghost btn-small" href="pages/products.html">Xem tất cả sản phẩm &rarr;</a>
+        </div>
+        <div class="grid" id="featured"></div>
+    </main>
+    <script src="js/config.js?v=3.7"></script>
+    <script src="js/api.js?v=3.7"></script>
+    <script src="js/ui.js?v=3.7"></script>
+    <script src="js/layout.js?v=3.7"></script>
+    <script src="js/home.js?v=4.0"></script>
+    <script src="js/chatbot.js?v=3.7"></script>
+</body>
+</html>

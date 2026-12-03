@@ -1,0 +1,74 @@
+================================================================================
+                    DANH SÁCH TÀI KHOẢN HỆ THỐNG TECHSTORE
+================================================================================
+
+1. TÀI KHOẢN QUẢN TRỊ VIÊN (ADMIN)
+--------------------------------------------------------------------------------
+- Vai trò (Role)    : admin
+- Họ và tên         : Quản Trị Viên TechStore
+- Email đăng nhập   : admin@techstore.local
+- Mật khẩu          : admin123
+- Số điện thoại     : 0901234567
+- Địa chỉ           : Tòa nhà TechStore, Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội
+- Quyền hạn & Chức năng:
+  + Truy cập toàn quyền vào Trang Quản Trị (admin/index.html).
+  + Quản lý sản phẩm với ĐẦY ĐỦ 11 CHỨC NĂNG BẮT BUỘC:
+    * Thêm, sửa, xóa (đơn lẻ & hàng loạt), xem chi tiết sản phẩm.
+    * Tìm kiếm & lọc (mã, tên, loại, mô tả, khoảng giá).
+    * Sao chép bản ghi (đơn bản ghi & chọn nhiều bản ghi để nhân bản).
+    * Import & Export dữ liệu (Excel .xlsx, JSON, XML).
+    * Bật/tắt ẩn hiện từng cột trong bảng.
+    * Phím tắt thao tác nhanh (Alt+N, Alt+S, Alt+F, Alt+E, Alt+D, Alt+I, Alt+X, Esc).
+  + Quản lý danh mục (Thêm, sửa, xóa danh mục).
+  + Quản lý đơn hàng (Xem toàn bộ đơn hàng của khách, cập nhật trạng thái đơn).
+
+================================================================================
+2. TÀI KHOẢN KHÁCH HÀNG (CUSTOMER)
+--------------------------------------------------------------------------------
+
+[Tài khoản 1]
+- Vai trò (Role)    : customer
+- Họ và tên         : Nguyễn Văn An
+- Email đăng nhập   : khachhang1@gmail.com
+- Mật khẩu          : 123456
+- Số điện thoại     : 0912345678
+- Địa chỉ           : Số 12 Ngõ 45 Cầu Giấy, Phường Quan Hoa, Cầu Giấy, Hà Nội
+- Dữ liệu mẫu sẵn có:
+  + Giỏ hàng: Đang có Bàn phím cơ Keychron K2 Pro (x1) và Củ sạc Anker 65W (x2).
+  + Đơn hàng: Có 2 đơn hàng mẫu:
+    * Đơn #1: 10.480.000 đ (Trạng thái: Hoàn tất - completed)
+    * Đơn #2: 3.300.000 đ (Trạng thái: Đang giao - shipping)
+
+--------------------------------------------------------------------------------
+[Tài khoản 2]
+- Vai trò (Role)    : customer
+- Họ và tên         : Trần Thị Bình
+- Email đăng nhập   : khachhang2@gmail.com
+- Mật khẩu          : 123456
+- Số điện thoại     : 0987654321
+- Địa chỉ           : 456 Đường Lê Duẩn, Phường Chính Gián, Quận Thanh Khê, Đà Nẵng
+- Dữ liệu mẫu sẵn có:
+  + Giỏ hàng: Đang có Chuột Logitech MX Master 3S (x1) và Hub Baseus 8 in 1 (x1).
+  + Đơn hàng: Có 2 đơn hàng mẫu:
+    * Đơn #3: 2.850.000 đ (Trạng thái: Đã xác nhận - confirmed)
+    * Đơn #5: 5.690.000 đ (Trạng thái: Đã hủy - cancelled)
+
+--------------------------------------------------------------------------------
+[Tài khoản 3]
+- Vai trò (Role)    : customer
+- Họ và tên         : Lê Văn Quang
+- Email đăng nhập   : lequang@gmail.com
+- Mật khẩu          : 123456
+- Số điện thoại     : 0933112233
+- Địa chỉ           : 789 Đường Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
+- Dữ liệu mẫu sẵn có:
+  + Giỏ hàng: Đang có Tai nghe Sony WH-1000XM5 (x1).
+  + Đơn hàng: Có 1 đơn hàng mẫu:
+    * Đơn #4: 26.490.000 đ (Trạng thái: Chờ xác nhận - pending)
+
+================================================================================
+HƯỚNG DẪN ĐĂNG NHẬP:
+- Mở trang đăng nhập: http://localhost:8080/pages/login.html
+- Đăng nhập bằng tài khoản Admin -> Tự động chuyển hướng vào Trang Quản Trị (admin/index.html).
+- Đăng nhập bằng tài khoản Khách hàng -> Tự động chuyển về Trang Chủ để mua sắm.
+================================================================================

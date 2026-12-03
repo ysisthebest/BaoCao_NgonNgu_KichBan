@@ -1,0 +1,22 @@
+{
+  "name": "techstore-backend",
+  "version": "1.0.0",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "db_project": "file:..",
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1",
+    "fast-xml-parser": "^4.5.3",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "pg": "^8.23.0",
+    "sequelize": "^6.37.8",
+    "xlsx": "^0.18.5"
+  }
+}
