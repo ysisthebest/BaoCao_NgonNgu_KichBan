@@ -4332,3 +4332,325 @@ dialog, .modal-responsive {
         transform-origin: left bottom;
     }
 }
+
+/* ============================================================================
+   HEADER & SIDEBAR BRAND LOGO (logo-shop.png)
+   ============================================================================ */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo::before {
+    display: none !important;
+}
+
+.logo-img {
+    height: 38px;
+    width: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: #050811;
+    box-shadow: 0 2px 10px rgba(2, 6, 23, 0.5);
+    flex-shrink: 0;
+}
+
+.sidebar-brand-logo {
+    width: 40px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    background: #050811;
+    flex-shrink: 0;
+}
+
+/* Chuyển toàn bộ thông báo Toast lên góc trên bên phải (dưới Header) để không đụng nút Trợ lý AI */
+.toast {
+    top: 76px !important;
+    right: 20px !important;
+    bottom: auto !important;
+    z-index: 9999 !important;
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55);
+}
+
+.toast.show {
+    transform: translateY(0) !important;
+}
+
+.auth-inline-error {
+    display: none;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: rgba(127, 29, 29, 0.45);
+    border: 1px solid #ef4444;
+    color: #fecaca;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.auth-inline-error.show {
+    display: block;
+}
+
+/* ============================================================================
+   CHECKOUT PAYMENT METHODS & QR PAY (VIETQR / MOMO / CARD / COD)
+   ============================================================================ */
+
+.pay-method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+    .pay-method-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pay-method-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: #0f172a;
+    border: 1.5px solid #223452;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pay-method-card input[type="radio"] {
+    display: none;
+}
+
+.pay-method-card:hover {
+    border-color: #3b82f6;
+}
+
+.pay-method-card.active {
+    background: rgba(37, 99, 235, 0.14);
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+
+.pay-method-badge {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+}
+
+.pay-method-badge.qr {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+}
+
+.pay-method-badge.momo {
+    background: linear-gradient(135deg, #db2777, #be185d);
+    color: #ffffff;
+}
+
+.pay-method-badge.cod {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #34d399;
+}
+
+.pay-method-badge.card {
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fbbf24;
+}
+
+.pay-method-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.pay-method-info strong {
+    font-size: 13.5px;
+    color: #f8fafc;
+    line-height: 1.3;
+}
+
+.pay-method-info span {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.35;
+}
+
+.pay-detail-box {
+    border-radius: 14px;
+    background: #0b1222;
+    border: 1px solid #243858;
+    padding: 16px;
+}
+
+.qr-pay-wrap {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.qr-pay-wrap.momo-theme {
+    border-color: rgba(236, 72, 153, 0.35);
+}
+
+@media (max-width: 720px) {
+    .qr-pay-wrap {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+}
+
+.qr-img-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.45);
+}
+
+.qr-img-card img {
+    width: 186px;
+    height: 186px;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.qr-scan-hint {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e3a8a;
+    text-align: center;
+}
+
+.qr-bank-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.qr-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+    font-size: 13.5px;
+}
+
+.qr-info-row > span {
+    color: #94a3b8;
+}
+
+.mono-highlight {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.03em;
+    color: #f8fafc;
+}
+
+.btn-mini-copy {
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-mini-copy:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.qr-confirm-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #a7f3d0;
+    cursor: pointer;
+}
+
+.cod-pay-note {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+.cod-pay-note strong {
+    color: #34d399;
+}
+
+.momo-qr-card {
+    border: 2px solid #d81b60;
+    background: #fff8fb;
+}
+
+.momo-qr-top {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #a50064;
+}
+
+.momo-qr-top span {
+    color: #db2777;
+}
+
+.momo-qr-frame {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.momo-center-badge {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #a50064;
+    border: 2.5px solid #ffffff;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 900;
+    line-height: 1.02;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(165, 0, 100, 0.45);
+}

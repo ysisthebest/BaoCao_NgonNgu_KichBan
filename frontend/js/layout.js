@@ -197,10 +197,20 @@ function enhanceAdminChrome() {
     }
 }
 
+function ensureStoreLogo() {
+    if (pagePrefix() === "admin") return;
+    const logo = document.querySelector(".site-header:not(.admin-header) .logo");
+    if (!logo || logo.querySelector("img")) return;
+    const imgSrc = pagePrefix() === "pages" ? "../assets/logo-shop.png" : "assets/logo-shop.png";
+    const label = logo.textContent.trim() || "TechStore";
+    logo.innerHTML = `<img class="logo-img" src="${imgSrc}" alt="TechStore Logo"><span>${escapeHtml(label)}</span>`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const slot = document.getElementById("auth-slot");
     const nav = document.querySelector(".nav");
 
+    ensureStoreLogo();
     enhanceAdminChrome();
     setupNavigationToggle();
 

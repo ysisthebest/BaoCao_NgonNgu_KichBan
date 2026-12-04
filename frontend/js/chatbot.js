@@ -90,22 +90,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const typingBubble = document.createElement("div");
         typingBubble.className = "bubble muted";
-        typingBubble.textContent = "Trợ lý AI đang phân tích...";
+        typingBubble.textContent = "Thinking...";
         log.appendChild(typingBubble);
         log.scrollTop = log.scrollHeight;
 
+        const minDelay = new Promise((resolve) => setTimeout(resolve, 3000));
+
         try {
-            const data = await api("/ai/chat", {
-                method: "POST",
-                body: { message: text }
-            });
+            const [data] = await Promise.all([
+                api("/ai/chat", {
+                    method: "POST",
+                    body: { message: text }
+                }),
+                minDelay
+            ]);
             typingBubble.remove();
 
             const replyBubble = document.createElement("div");
             replyBubble.className = "bubble";
 
             const textEl = document.createElement("div");
-            textEl.textContent = data.reply;
+            textEl.style.lineHeight = "1.55";
+            textEl.innerHTML = escapeHtml(data.reply || "")
+                .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+                .replace(/\n/g, "<br>");
             replyBubble.appendChild(textEl);
 
             if (Array.isArray(data.products) && data.products.length > 0) {

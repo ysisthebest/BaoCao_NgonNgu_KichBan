@@ -4,9 +4,33 @@ document.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(location.search);
     const nextUrl = params.get("next");
 
+    // Tạo hộp báo lỗi trực tiếp ngay trong khung form Đăng nhập / Đăng ký
+    const errBox = document.createElement("div");
+    errBox.className = "auth-inline-error";
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) {
+        form.insertBefore(errBox, submitBtn);
+    } else {
+        form.appendChild(errBox);
+    }
+
+    function showAuthError(msg) {
+        errBox.textContent = msg;
+        errBox.classList.add("show");
+        toast(msg, "err");
+    }
+
+    function clearAuthError() {
+        errBox.textContent = "";
+        errBox.classList.remove("show");
+    }
+
+    form.addEventListener("input", clearAuthError);
+
     async function submitAuth(body) {
+        clearAuthError();
         if (body.password.length < 6) {
-            toast("Mật khẩu tối thiểu 6 ký tự", "err");
+            showAuthError("Mật khẩu tối thiểu 6 ký tự");
             return;
         }
         try {
@@ -22,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 location.href = data.user.role === "admin" ? "../admin/index.html" : "../index.html";
             }
         } catch (error) {
-            toast(error.message, "err");
+            showAuthError(error.message);
         }
     }
 
@@ -38,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
             body.phone = form.phone.value.trim();
             body.address = form.address.value.trim();
             if (body.full_name.length < 2) {
-                toast("Họ tên quá ngắn", "err");
+                showAuthError("Họ tên quá ngắn");
                 return;
             }
         }

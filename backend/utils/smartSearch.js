@@ -6,7 +6,10 @@ const STOP_WORDS = new Set([
     "cao", "cap", "tot", "xin", "hay", "va", "hoac", "voi", "loai", "san", "pham",
     "do", "cong", "nghe", "phu", "hop", "choi", "lam", "viec", "hoc", "tap", "la",
     "duoc", "nhu", "the", "so", "sanh", "giup", "nhe", "a", "oi", "chinh", "sach",
-    "hanh", "ma", "giam", "voucher", "coupon", "khuyen", "mai", "uu", "dai"
+    "hanh", "ma", "giam", "voucher", "coupon", "khuyen", "mai", "uu", "dai",
+    "bang", "may", "cong", "tru", "nhan", "chia", "hom", "nay", "thoi", "tiet",
+    "thu", "do", "viet", "nam", "ten", "tuoi", "ai", "dau", "sao", "tai", "vi",
+    "nho", "lon", "moi", "cu", "nhanh", "manh", "dep", "ngon", "ok", "oke"
 ]);
 
 const SYNONYMS = {
@@ -127,9 +130,12 @@ function scoreProduct(product, rawQuery, { useSynonyms = false, stripPrices = fa
 
     const rawTokens = tokenize(normQuery);
     const meaningfulTokens = rawTokens.filter((t) => !STOP_WORDS.has(t));
-    if (stripPrices && meaningfulTokens.length === 0) return 0;
+    // Nếu câu hỏi chỉ toàn số hoặc ký hiệu toán học (VD: "1+1=?", "10 - 5", "2026") mà không có chữ cái sản phẩm -> bỏ qua
+    const hasAlphaToken = meaningfulTokens.some((t) => /[a-z]/.test(t));
+    if (stripPrices && (meaningfulTokens.length === 0 || !hasAlphaToken)) return 0;
 
     const baseTokens = meaningfulTokens.length ? meaningfulTokens : rawTokens;
+    if (!baseTokens.some((t) => /[a-z]/.test(t))) return 0;
     const searchTokens = useSynonyms ? expandTokens(baseTokens) : baseTokens;
 
     const idNorm = stripAccents(product.ProductID);
@@ -216,22 +222,23 @@ function parseNaturalQuery(message) {
     let minPrice = null;
     let maxPrice = null;
 
-    const rangeMatch = norm.match(/(?:tu|khoang)?\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan)?\s*(?:den|toi|-)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan|d|vnd|dong)?/);
+    // Bắt buộc phải có đơn vị tiền tệ (tr, triệu, k, nghìn, đ, vnd...) để không nhầm với phép toán kiểu "10 - 5" hay "1 < 2"
+    const rangeMatch = norm.match(/(?:tu|khoang)?\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan)?\s*(?:den|toi|-)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan|d|vnd|dong)\b/);
     if (rangeMatch) {
         const unitFallback = rangeMatch[2] || rangeMatch[4] || "tr";
         minPrice = parseMoneyUnit(rangeMatch[1], unitFallback);
         maxPrice = parseMoneyUnit(rangeMatch[3], rangeMatch[4] || unitFallback);
     } else {
-        const underMatch = norm.match(/(?:duoi|nho hon|toi da|khong qua|<)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan|d|vnd|dong)?/);
+        const underMatch = norm.match(/(?:duoi|nho hon|toi da|khong qua)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan|d|vnd|dong)\b/);
         if (underMatch) {
-            maxPrice = parseMoneyUnit(underMatch[1], underMatch[2] || "tr");
+            maxPrice = parseMoneyUnit(underMatch[1], underMatch[2]);
         }
-        const overMatch = norm.match(/(?:tren|lon hon|toi thieu|tu|>)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan|d|vnd|dong)?/);
+        const overMatch = norm.match(/(?:tren|lon hon|toi thieu|tu)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan|d|vnd|dong)\b/);
         if (overMatch) {
-            minPrice = parseMoneyUnit(overMatch[1], overMatch[2] || "tr");
+            minPrice = parseMoneyUnit(overMatch[1], overMatch[2]);
         }
         if (minPrice === null && maxPrice === null) {
-            const aroundMatch = norm.match(/(?:tam|khoang|quanh)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan)/);
+            const aroundMatch = norm.match(/(?:tam|khoang|quanh)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|k|nghin|ngan)\b/);
             if (aroundMatch) {
                 const target = parseMoneyUnit(aroundMatch[1], aroundMatch[2]);
                 if (target) {

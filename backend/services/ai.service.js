@@ -33,7 +33,8 @@ function smartRetrieveProducts(allProducts, message, intent) {
         score: scoreProduct(item, message, { useSynonyms: true, stripPrices: true })
     }));
 
-    const matched = scored.filter((entry) => entry.score > 0);
+    // Yêu cầu ngưỡng điểm tối thiểu >= 18 (khớp tên, loại sản phẩm hoặc từ đồng nghĩa công nghệ) để tránh gợi ý nhầm khi hỏi ngoài lề
+    const matched = scored.filter((entry) => entry.score >= 18);
 
     if (matched.length > 0) {
         matched.sort((a, b) => {
@@ -159,7 +160,7 @@ function buildSmartReply(message, products, intent, allProducts, activeCoupons =
     return `${header}\n${lines.join("\n")}${extras.length ? `\n\n${extras.join("\n")}` : ""}`;
 }
 
-async function askModel(message, products) {
+async function askModel(message, products, activeCoupons = []) {
     const catalog = products.slice(0, 8).map((item) => ({
         ProductID: item.ProductID,
         ProductName: item.ProductName,
@@ -169,36 +170,57 @@ async function askModel(message, products) {
         Description: item.Description
     }));
 
-    const response = await fetch(process.env.AI_API_URL, {
+    const couponsInfo = (activeCoupons || []).slice(0, 5).map((c) => ({
+        code: c.code,
+        discount_type: c.discount_type,
+        discount_value: c.discount_value,
+        min_order_amount: c.min_order_amount,
+        max_discount: c.max_discount
+    }));
+
+    const apiUrl = String(process.env.AI_API_URL || "https://text.pollinations.ai/openai").trim();
+    const apiKey = String(process.env.AI_API_KEY || "").trim();
+    const headers = { "Content-Type": "application/json" };
+    if (apiKey) {
+        headers.Authorization = `Bearer ${apiKey}`;
+    }
+
+    const response = await fetch(apiUrl, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${process.env.AI_API_KEY}`
-        },
+        headers,
         signal: AbortSignal.timeout(12000),
         body: JSON.stringify({
-            model: process.env.AI_MODEL || "gpt-4o-mini",
+            model: process.env.AI_MODEL || "openai",
+            temperature: 0.4,
             messages: [
                 {
                     role: "system",
-                    content: "Bạn là nhân viên tư vấn cửa hàng đồ công nghệ TechStore. Trả lời tiếng Việt tự nhiên, ngắn gọn, chính xác và chỉ gợi ý sản phẩm có trong dữ liệu được cung cấp."
+                    content: [
+                        "Bạn là Trợ lý AI tư vấn bán hàng của cửa hàng đồ công nghệ TechStore.",
+                        "Quy tắc 1: Nếu câu hỏi của khách KHÔNG liên quan đến đồ công nghệ, mua sắm, giá cả, mã giảm giá hay chính sách cửa hàng (ví dụ: hỏi toán '1+1=?', thời tiết, kiến thức chung, tán gẫu...), hãy trả lời ngắn gọn 1–2 câu tự nhiên, thân thiện rồi khéo léo nhắc bạn sẵn sàng hỗ trợ tư vấn thiết bị công nghệ tại TechStore; TUYỆT ĐỐI KHÔNG tự liệt kê hay gợi ý sản phẩm nào.",
+                        "Quy tắc 2: Khi khách hỏi tư vấn mua sắm công nghệ, trả lời tiếng Việt ngắn gọn súc tích (3–6 câu) và CHỈ gợi ý đúng tên, giá sản phẩm hoặc mã giảm giá có trong dữ liệu được cung cấp.",
+                        "Chính sách TechStore: Bảo hành chính hãng 12–24 tháng, 1 đổi 1 trong 15 ngày nếu lỗi phần cứng, trả góp 0% cho đơn từ 3.000.000 đ, giao hàng toàn quốc 1–3 ngày (COD/chuyển khoản), Hotline 1900 8866."
+                    ].join(" ")
                 },
                 {
                     role: "user",
-                    content: `Câu hỏi: ${message}\nDữ liệu sản phẩm phù hợp: ${JSON.stringify(catalog)}`
+                    content: products.length > 0
+                        ? `Câu hỏi của khách: ${message}\nDanh sách sản phẩm phù hợp trong kho TechStore: ${JSON.stringify(catalog)}\nMã giảm giá đang hoạt động: ${JSON.stringify(couponsInfo)}`
+                        : `Câu hỏi của khách: ${message}\n(Không có sản phẩm công nghệ nào khớp trực tiếp với câu hỏi này. Mã giảm giá hiện có nếu khách hỏi ưu đãi: ${JSON.stringify(couponsInfo)})`
                 }
             ]
         })
     });
 
     if (!response.ok) {
-        throw new Error("AI API trả về lỗi");
+        const errText = await response.text().catch(() => "");
+        throw new Error(`AI API lỗi HTTP ${response.status}: ${errText.slice(0, 180)}`);
     }
 
     const data = await response.json();
     const reply = data?.choices?.[0]?.message?.content;
     if (!reply) throw new Error("AI API không có nội dung trả lời");
-    return reply;
+    return reply.trim();
 }
 
 async function chat(message) {
@@ -224,18 +246,22 @@ async function chat(message) {
     const products = smartRetrieveProducts(allProducts, text, intent);
 
     let reply = buildSmartReply(text, products, intent, allProducts, activeCoupons);
+    let source = "local";
 
-    if (process.env.AI_API_URL && process.env.AI_API_KEY && !intent.coupon) {
+    const rawUrl = String(process.env.AI_API_URL || "https://text.pollinations.ai/openai").trim();
+    if (rawUrl && rawUrl.toLowerCase() !== "off" && rawUrl.toLowerCase() !== "local") {
         try {
-            const contextProducts = products.length ? products : allProducts.slice(0, 6);
-            reply = await askModel(text, contextProducts);
+            reply = await askModel(text, products, activeCoupons);
+            source = "llm";
         } catch (error) {
+            console.warn("[AI Fallback] Chuyển sang AI nội bộ:", error.message);
             reply = buildSmartReply(text, products, intent, allProducts, activeCoupons);
         }
     }
 
     return {
         reply,
+        source,
         products: products.map((item) => ({
             ProductID: item.ProductID,
             ProductName: item.ProductName,

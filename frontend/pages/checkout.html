@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thanh toán - TechStore</title>
-    <link rel="stylesheet" href="../css/style.css?v=3.7">
+    <link rel="stylesheet" href="../css/style.css?v=4.7">
 </head>
 <body>
     <header class="site-header">
-        <a class="logo" href="../index.html">TechStore</a>
+        <a class="logo" href="../index.html"><img class="logo-img" src="../assets/logo-shop.png" alt="TechStore Logo"><span>TechStore</span></a>
         <button class="nav-toggle" type="button" aria-label="Mở menu">Menu</button>
         <nav class="nav">
             <a href="../index.html">Trang chủ</a>
@@ -24,16 +24,16 @@
         <div class="section-title" style="margin-top: 4px;">
             <div>
                 <h1 style="margin: 0;">Thanh toán &amp; Xác nhận đơn hàng</h1>
-                <p class="muted" style="margin: 4px 0 0; font-size: 14px;">Vui lòng điền chính xác thông tin người nhận để hệ thống lập hóa đơn.</p>
+                <p class="muted" style="margin: 4px 0 0; font-size: 14px;">Chọn phương thức thanh toán (COD, Quét mã VietQR, Ví MoMo hoặc Thẻ quốc tế) để hoàn tất đơn hàng.</p>
             </div>
             <a class="btn btn-ghost" href="cart.html">&larr; Quay lại giỏ hàng</a>
         </div>
 
         <div class="checkout-layout">
             <div class="panel" style="padding: 24px;">
-                <h2 style="margin: 0 0 16px; font-size: 19px;">Thông tin giao nhận hàng</h2>
+                <h2 style="margin: 0 0 16px; font-size: 19px;">1. Thông tin giao nhận hàng</h2>
 
-                <form id="checkout-form" class="stack" style="gap: 14px;">
+                <form id="checkout-form" class="stack" style="gap: 16px;">
                     <div class="form-2">
                         <div>
                             <label class="field-label" for="customer_name">Họ tên người nhận *:</label>
@@ -52,12 +52,49 @@
                     </div>
 
                     <div>
-                        <label class="field-label" for="payment_method">Phương thức thanh toán:</label>
-                        <select id="payment_method" name="payment_method" style="width: 100%;">
-                            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
-                            <option value="BANK">Chuyển khoản ngân hàng / QR Pay</option>
-                            <option value="CARD">Thẻ ATM nội địa / Visa / Mastercard</option>
-                        </select>
+                        <h2 style="margin: 4px 0 10px; font-size: 18px;">2. Phương thức thanh toán</h2>
+                        <input type="hidden" id="payment_method" name="payment_method" value="VIETQR">
+
+                        <div class="pay-method-grid" id="pay-method-grid">
+                            <label class="pay-method-card active" data-method="VIETQR">
+                                <input type="radio" name="pay_radio" value="VIETQR" checked>
+                                <span class="pay-method-badge qr">QR 24/7</span>
+                                <div class="pay-method-info">
+                                    <strong>Chuyển khoản Ngân hàng (VietQR)</strong>
+                                    <span>Quét mã QR tự động điền đúng số tiền &amp; nội dung</span>
+                                </div>
+                            </label>
+
+                            <label class="pay-method-card" data-method="MOMO">
+                                <input type="radio" name="pay_radio" value="MOMO">
+                                <span class="pay-method-badge momo">MoMo</span>
+                                <div class="pay-method-info">
+                                    <strong>Ví điện tử MoMo QR</strong>
+                                    <span>Quét mã QR thanh toán tức thì qua App MoMo</span>
+                                </div>
+                            </label>
+
+                            <label class="pay-method-card" data-method="COD">
+                                <input type="radio" name="pay_radio" value="COD">
+                                <span class="pay-method-badge cod">COD</span>
+                                <div class="pay-method-info">
+                                    <strong>Thanh toán khi nhận hàng (COD)</strong>
+                                    <span>Kiểm tra sản phẩm trước rồi mới thanh toán tiền mặt</span>
+                                </div>
+                            </label>
+
+                            <label class="pay-method-card" data-method="CARD">
+                                <input type="radio" name="pay_radio" value="CARD">
+                                <span class="pay-method-badge card">VISA</span>
+                                <div class="pay-method-info">
+                                    <strong>Thẻ Quốc tế Visa / Mastercard / JCB</strong>
+                                    <span>Thanh toán trực tuyến bảo mật chuẩn 3D-Secure</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Khung hiển thị chi tiết QR Ngân hàng / MoMo / Thẻ -->
+                        <div id="payment-detail-panel" class="pay-detail-box"></div>
                     </div>
 
                     <div>
@@ -67,7 +104,7 @@
 
                     <div style="display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap;">
                         <a class="btn btn-ghost" href="cart.html" style="flex: 1;">Quay lại giỏ hàng</a>
-                        <button class="btn" id="checkout-submit" type="submit" style="flex: 2;">Xác nhận đặt hàng</button>
+                        <button class="btn" id="checkout-submit" type="submit" style="flex: 2;">Xác nhận đã chuyển khoản &amp; Đặt hàng</button>
                     </div>
                 </form>
             </div>
@@ -92,7 +129,7 @@
                     <span class="muted">Tạm tính</span>
                     <strong id="checkout-subtotal">0 đ</strong>
                 </div>
-                <div class="summary-row" id="discount-row" style="display: none; color: #0b644c;">
+                <div class="summary-row" id="discount-row" style="display: none; color: #34d399;">
                     <span>Giảm giá khuyến mãi</span>
                     <strong id="checkout-discount">-0 đ</strong>
                 </div>
@@ -111,8 +148,8 @@
     <script src="../js/config.js?v=3.7"></script>
     <script src="../js/api.js?v=3.7"></script>
     <script src="../js/ui.js?v=3.7"></script>
-    <script src="../js/layout.js?v=3.7"></script>
-    <script src="../js/checkout-page.js?v=3.7"></script>
-    <script src="../js/chatbot.js?v=3.7"></script>
+    <script src="../js/layout.js?v=4.4"></script>
+    <script src="../js/checkout-page.js?v=4.7"></script>
+    <script src="../js/chatbot.js?v=4.2"></script>
 </body>
 </html>
